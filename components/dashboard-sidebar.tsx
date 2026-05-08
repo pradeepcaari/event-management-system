@@ -163,7 +163,7 @@ export function DashboardSidebar({ userRole, userName, userEmail }: DashboardSid
             isCollapsed && "justify-center"
           )}
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-sm font-bold text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-sm font-bold text-foreground">
             {userName.charAt(0).toUpperCase()}
           </div>
           <AnimatePresence>

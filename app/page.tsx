@@ -97,7 +97,7 @@ export default function Home() {
             <span className="text-base font-bold text-foreground sm:text-lg">College Fest</span>
           </div>
           
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-4 xl:gap-8 lg:flex">
             <Link href="#events" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Events
             </Link>
@@ -111,12 +111,14 @@ export default function Home() {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
-            <Button variant="ghost" asChild className="hidden sm:inline-flex">
-              <Link href="/login">Login</Link>
-            </Button>
-            <Button asChild className="hidden sm:inline-flex">
-              <Link href="/login">Get Started</Link>
-            </Button>
+            <div className="hidden sm:flex items-center gap-2">
+              <Button variant="ghost" asChild size="sm" className="h-9">
+                <Link href="/login">Login</Link>
+              </Button>
+              <Button asChild size="sm" className="h-9">
+                <Link href="/login">Get Started</Link>
+              </Button>
+            </div>
             {/* Mobile Menu Button */}
             <Button
               variant="ghost"
@@ -272,6 +274,32 @@ export default function Home() {
           </StaggerContainer>
         </section>
 
+        {/* Schedule Section */}
+        <section id="schedule" className="mx-auto max-w-6xl px-6 py-16 border-t border-border/20">
+          <FadeIn>
+            <div className="text-center">
+              <h2 className="text-3xl font-bold text-foreground">Fest Schedule</h2>
+              <p className="mt-2 text-muted-foreground">
+                Plan your days with our detailed event timeline
+              </p>
+            </div>
+          </FadeIn>
+          <div className="mt-12 space-y-6">
+            {["Day 1 - May 15", "Day 2 - May 16", "Day 3 - May 17", "Day 4 - May 18"].map((day, i) => (
+              <AnimatedCard key={day} delay={i * 0.1} className="flex items-center justify-between p-6">
+                <div className="flex items-center gap-4">
+                  <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary">
+                    {i + 1}
+                  </div>
+                  <h3 className="font-bold text-lg">{day}</h3>
+                </div>
+                <div className="hidden sm:block h-px flex-1 mx-8 bg-border/50" />
+                <Button variant="outline" size="sm">View Events</Button>
+              </AnimatedCard>
+            ))}
+          </div>
+        </section>
+
         {/* Upcoming Events Preview */}
         <section id="events" className="mx-auto max-w-6xl px-6 py-16">
           <FadeIn>
@@ -339,6 +367,31 @@ export default function Home() {
               </Button>
             </div>
           </FadeIn>
+        </section>
+
+        {/* FAQ Section */}
+        <section id="faq" className="mx-auto max-w-6xl px-6 py-16">
+          <FadeIn>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-foreground">Frequently Asked Questions</h2>
+              <p className="mt-2 text-muted-foreground">
+                Everything you need to know about the fest
+              </p>
+            </div>
+          </FadeIn>
+          <div className="grid gap-6 md:grid-cols-2">
+            {[
+              { q: "How do I register?", a: "Create an account and visit the dashboard to browse events." },
+              { q: "Can I participate in multiple events?", a: "Yes, as long as the schedules don't overlap." },
+              { q: "What is the team size limit?", a: "It varies by event, usually 2-5 members." },
+              { q: "Is food provided?", a: "Yes, we have a multi-cuisine food court on campus." }
+            ].map((item, i) => (
+              <AnimatedCard key={i} delay={i * 0.1}>
+                <h4 className="font-semibold mb-2">{item.q}</h4>
+                <p className="text-sm text-muted-foreground">{item.a}</p>
+              </AnimatedCard>
+            ))}
+          </div>
         </section>
 
         {/* CTA Section */}
